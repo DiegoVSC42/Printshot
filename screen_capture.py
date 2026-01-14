@@ -8,7 +8,7 @@ from datetime import datetime
 
 class ScreenCapture:
     @staticmethod
-    def capture_area(x, y, width, height, save_path):
+    def capture_area(x, y, width, height, save_path, file_name=None):
         """
         Captura uma área específica da tela
         
@@ -16,6 +16,7 @@ class ScreenCapture:
             x, y: coordenadas do canto superior esquerdo
             width, height: dimensões da área
             save_path: caminho para salvar a imagem
+            file_name: nome opcional para o arquivo (se None, usa timestamp)
             
         Returns:
             filepath: caminho completo do arquivo salvo
@@ -46,9 +47,16 @@ class ScreenCapture:
                 # Continua com a imagem capturada mesmo se estiver escura
                 pass
         
-        # Salva com timestamp
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        filename = f"captura_{timestamp}.png"
+        # Define o nome do arquivo
+        if file_name and file_name.strip():
+            filename = file_name.strip()
+            if not filename.lower().endswith('.png'):
+                filename += '.png'
+        else:
+            # Salva com timestamp
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            filename = f"captura_{timestamp}.png"
+            
         filepath = os.path.join(save_path, filename)
         screenshot.save(filepath)
         
